@@ -1,0 +1,11 @@
+id = "armor_hud_leve"
+name = "Armor HUD Leve"
+version = "1.0.0"
+description = "Mostra a armadura e a durabilidade dela ao lado da barra de itens."
+authors = ["Jogador"]
+api = "0.1"
+side = "client"
+capabilities = ["render", "game-read"]
+experimental = ["render"]
+minecraft = "26.3"
+license = "MIT"
