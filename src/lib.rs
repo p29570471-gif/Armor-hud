@@ -26,3 +26,38 @@ impl Mod for ArmorHud {
                 } else {
                     s.max_damage.saturating_sub(s.damage) * 100 / s.max_damage
                 };
+                let x = start + column as f32 * 20.0;
+                now.push((s.id.clone(), left, x as i32, y as i32));
+            }
+        }
+        if now == self.shown {
+            return;
+        }
+
+        let mut shapes = Vec::new();
+        for (id, left, x, y) in &now {
+            let (x, y) = (*x as f32, *y as f32);
+            let color = match *left {
+                51.. => 0x55FF55,
+                21..=50 => 0xFFFF55,
+                _ => 0xFF5555,
+            };
+            shapes.push(render::Shape::Item(render::ItemShape {
+                item: id.clone(),
+                at: render::Point { x, y },
+                scale: 1.0,
+            }));
+            shapes.push(render::Shape::Text(render::TextShape {
+                text: format!("{left}%"),
+                at: render::Point { x: x + 8.0, y: y - 8.0 },
+                color,
+                centered: true,
+                shadow: true,
+            }));
+        }
+        render::set_hud(&shapes);
+        self.shown = now;
+    }
+}
+
+horizon_mod_sdk::export_mod!(ArmorHud);
